@@ -2,8 +2,8 @@
 
 This is a short guideline providing information for building pcapFS independent from your linux distribution.
 
-You first need to install all build tools.<br />
-This means, CMake, gcc, binutils, boost (if you can, do it from your packet manager, otherwise do the install script). If some step is failing, install the regarding build tool (and open a ticket on the bugtracker so we can update the wiki).
+First, you need to install all build tools.<br />
+This means, CMake, gcc, binutils, boost (if you can, do it from your packet manager and install boost plus the boost-development packages, otherwise use the install script). If some step is failing, install the regarding build tool (and open a ticket on the bugtracker so we can update the wiki).
 
 Next, install the dependencies accordingly to the helper-scripts. They won't run any `make install`copying files into your system folders, instead they install all dependencies into the dependencies folder in the project's folder pcapFS/dependencies.
 
