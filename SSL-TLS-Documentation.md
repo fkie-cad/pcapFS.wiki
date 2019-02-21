@@ -57,3 +57,7 @@ openssl genrsa -out MyClient1.key 2048
 openssl req -new -key MyClient1.key -out MyClient1.csr
 openssl x509 -req -in MyClient1.csr -CA MyRootCA.pem -CAkey MyRootCA.key -CAcreateserial -out MyClient1.pem -days 1024 -sha256
 ```
+
+Then the debugging can start:
+
+`./pcapfs -f -v debug -k openssl-1.0.2/SNIFFING/master.txt openssl-1.0.2/SNIFFING/communication-20190221-180222.pcap /tmp/testing_pcapfs`
