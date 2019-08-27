@@ -174,6 +174,7 @@ The ciphertext in GCM mode is significantly a different ciphertext than in CBC m
 The first 4 byte are the real IV, one for client and one for server.
 Then, we have 8 byte random but unencrypted "IV-part", here **0x9d ,0x30 ,0x2f ,0x94 ,0x47 ,0xe2 ,0x1b ,0x9d** (marked with \*\* in our C script, too). These are the first 8 byte. Together, this combination of bytes is called "nonce". What a nonce is knows everyone who is reading this, it is a sequence but for cryptography (real explanation can be found on wikipedia).
 
-The last 16 bytes in our ciphertext is the gcm_tag, auth_tag or auth called byte sequence: _0x2d ,0x6e ,0x4d ,0x16 ,0x1a ,0xb3 ,0x8d ,0x7b ,0x57 ,0x05 ,0x0a ,0x41 ,0xc3 ,0x35 ,0xf5 ,0x9c_. The remaining bytes in the ciphertext are the real ciphertext bytes we want to decrypt.
+The last 16 bytes in our ciphertext is the gcm_tag, auth_tag or auth called byte sequence: (marked with \_)
+_0x2d ,0x6e ,0x4d ,0x16 ,0x1a ,0xb3 ,0x8d ,0x7b ,0x57 ,0x05 ,0x0a ,0x41 ,0xc3 ,0x35 ,0xf5 ,0x9c_. The remaining bytes in the ciphertext are the real ciphertext bytes we want to decrypt.
 
 important note: The TLS sequence we need for the encryption, too, is incremented for every TLS Record. Client and server have independent counter (altough they shouldn't differ much in real world since TLS Records are not send by one and ignored by the other side.) 
